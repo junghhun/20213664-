@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Background - near white */
+  --background-50: 0.99 0.001 250;
+  --background-100: 0.97 0.003 250;
+  --background-200: 0.94 0.005 250;
+  --background-300: 0.90 0.008 250;
+  --background-400: 0.82 0.012 250;
+  --background-500: 0.70 0.018 250;
+  --background-600: 0.55 0.022 250;
+  --background-700: 0.42 0.018 250;
+  --background-800: 0.30 0.012 250;
+  --background-900: 0.18 0.008 250;
+  --background-950: 0.12 0.005 250;
+
+  /* Primary - Chelsea Blue */
+  --primary-50: 0.97 0.015 245;
+  --primary-100: 0.93 0.04 245;
+  --primary-200: 0.86 0.08 245;
+  --primary-300: 0.75 0.14 245;
+  --primary-400: 0.62 0.19 245;
+  --primary-500: 0.48 0.22 245;
+  --primary-600: 0.38 0.20 245;
+  --primary-700: 0.30 0.17 245;
+  --primary-800: 0.22 0.13 245;
+  --primary-900: 0.15 0.09 245;
+  --primary-950: 0.10 0.06 245;
+
+  /* Accent - Chelsea Gold */
+  --accent-50: 0.99 0.015 85;
+  --accent-100: 0.97 0.04 85;
+  --accent-200: 0.94 0.10 85;
+  --accent-300: 0.88 0.17 85;
+  --accent-400: 0.82 0.21 85;
+  --accent-500: 0.74 0.21 85;
+  --accent-600: 0.62 0.18 85;
+  --accent-700: 0.50 0.14 85;
+  --accent-800: 0.38 0.10 85;
+  --accent-900: 0.25 0.07 85;
+  --accent-950: 0.16 0.04 85;
+
+  /* Secondary - Dark Navy */
+  --secondary-50: 0.97 0.008 240;
+  --secondary-100: 0.92 0.015 240;
+  --secondary-200: 0.84 0.025 240;
+  --secondary-300: 0.72 0.040 240;
+  --secondary-400: 0.56 0.055 240;
+  --secondary-500: 0.30 0.060 240;
+  --secondary-600: 0.22 0.050 240;
+  --secondary-700: 0.18 0.040 240;
+  --secondary-800: 0.14 0.030 240;
+  --secondary-900: 0.10 0.020 240;
+  --secondary-950: 0.07 0.012 240;
+
+  /* Foreground - dark text */
+  --foreground-50: 0.99 0 0;
+  --foreground-100: 0.96 0 0;
+  --foreground-200: 0.90 0 0;
+  --foreground-300: 0.80 0 0;
+  --foreground-400: 0.65 0 0;
+  --foreground-500: 0.50 0 0;
+  --foreground-600: 0.38 0 0;
+  --foreground-700: 0.28 0 0;
+  --foreground-800: 0.20 0 0;
+  --foreground-900: 0.13 0 0;
+  --foreground-950: 0.08 0 0;
+
+  /* Fonts */
+  --font-heading: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+  --font-body: 'Noto Sans KR', 'Inter', sans-serif;
+  --font-label: 'Barlow', 'Noto Sans KR', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: oklch(var(--background-50));
+  color: oklch(var(--foreground-950));
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--background-100));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--primary-500));
+  border-radius: 3px;
+}
+
+/* Heading font class */
+.font-display {
+  font-family: var(--font-heading);
+  letter-spacing: 0.04em;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.7s ease forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* Navbar transition */
+.navbar-scrolled {
+  background-color: white;
+  box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+}
+
+/* Gold accent text */
+.text-gold {
+  color: oklch(var(--accent-500));
+}
+
+.bg-chelsea-dark {
+  background-color: oklch(var(--secondary-950));
+}
+
+/* AI Scanning Effects */
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes scanHorizontal {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px 2px oklch(var(--accent-500) / 0.2); }
+  50% { box-shadow: 0 0 20px 5px oklch(var(--accent-500) / 0.45); }
+}
+
+@keyframes typingBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes dataFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 0%; }
+}
+
+@keyframes aiPulse {
+  0%, 100% { border-color: oklch(var(--accent-500) / 0.3); }
+  50% { border-color: oklch(var(--accent-500) / 0.8); }
+}
+
+.animate-scan-line {
+  animation: scanLine 3s linear infinite;
+}
+
+.animate-scan-horizontal {
+  animation: scanHorizontal 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.animate-typing-blink {
+  animation: typingBlink 0.7s step-end infinite;
+}
+
+.animate-data-flow {
+  background: linear-gradient(90deg, oklch(var(--accent-500)/0.1) 25%, oklch(var(--accent-500)/0.25) 50%, oklch(var(--accent-500)/0.1) 75%);
+  background-size: 200% 100%;
+  animation: dataFlow 2s linear infinite;
+}
+
+.animate-ai-border {
+  animation: aiPulse 2s ease-in-out infinite;
+}
